@@ -103,7 +103,7 @@ const SITE_CONFIG = {
         'An end-to-end modern e-commerce storefront featuring dynamic product filtering, slide-over shopping bag state, variant selectors, and streamlined checkout UX.',
       technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Stripe UI'],
       liveUrl: '',
-      repoUrl: 'https://github.com',
+      repoUrl: '',
       previewTheme: 'ecommerce',
       highlights: [
         'Instant category filtering & live search with zero page reloads',
@@ -119,7 +119,7 @@ const SITE_CONFIG = {
         'An executive analytics and operations dashboard featuring real-time KPI telemetry, interactive SVG revenue & traffic charts, role-based access tables, and exportable reports.',
       technologies: ['React', 'TypeScript', 'Tailwind CSS', 'REST API'],
       liveUrl: '',
-      repoUrl: 'https://github.com',
+      repoUrl: '',
       previewTheme: 'dashboard',
       highlights: [
         'Interactive multi-series area and bar charts in dark violet theme',
