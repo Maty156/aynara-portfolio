@@ -524,6 +524,11 @@ export default function App() {
       return;
     }
 
+    if (!SITE_CONFIG.about.email) {
+      setFormStatus({ type: 'error', text: 'The portfolio owner has not added a contact email yet. Please use a linked social profile instead.' });
+      return;
+    }
+
     // Transparent notice since static portfolio sites do not include a live mail server by default
     setFormStatus({
       type: 'demo',
@@ -1104,7 +1109,7 @@ export default function App() {
             {/* Left Info Cards + Socials */}
             <div className="lg:col-span-5 space-y-4">
               {/* Email Card with One-Click Copy */}
-              <div className="p-5 rounded-2xl bg-[#100920]/90 border border-purple-500/25 flex items-center justify-between gap-4">
+              {SITE_CONFIG.about.email && <div className="p-5 rounded-2xl bg-[#100920]/90 border border-purple-500/25 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
                   <div className="w-11 h-11 rounded-xl bg-[#A020F0]/20 border border-[#C45BFF]/35 flex items-center justify-center text-[#C45BFF]">
                     <Mail className="w-5 h-5" />
@@ -1126,7 +1131,7 @@ export default function App() {
                     <Copy className="w-4 h-4" />
                   )}
                 </button>
-              </div>
+              </div>}
 
               {/* Location Card */}
               <div className="p-5 rounded-2xl bg-[#100920]/90 border border-purple-500/25 flex items-center gap-3.5">
