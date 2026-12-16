@@ -31,4 +31,3 @@ Open `src/App.jsx` and edit the `SITE_CONFIG` object at the top of the file to u
 - Skills list
 - Projects, descriptions, tech tags, and live/GitHub links
 - Certificates (supports adding multiple certificates)
-# aynara-portfolio
