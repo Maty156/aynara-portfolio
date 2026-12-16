@@ -56,18 +56,14 @@ const SITE_CONFIG = {
       "I'm a passionate web developer and creative designer who loves turning ideas into reality. I enjoy exploring new technologies, creating beautiful interfaces, and learning something new every day.",
     extendedBio:
       'From wireframing atmospheric dark-mode interfaces in Figma to engineering responsive React & Next.js web applications, I focus on clean architecture, smooth micro-interactions, and memorable visual storytelling.',
-    location: 'Addis Ababa, Ethiopia',
-    email: 'hello@aynara.dev', // Replace with your real email address
+    location: 'Add your location',
+    email: '', // Add a real contact email before publishing
     funFact:
       'Night-owl coder fueled by Ethiopian coffee, lo-fi synth playlists, and subtle purple UI glows.',
   },
 
-  socials: [
-    { name: 'GitHub', url: 'https://github.com', icon: 'github' },
-    { name: 'LinkedIn', url: 'https://linkedin.com', icon: 'linkedin' },
-    { name: 'YouTube', url: 'https://youtube.com', icon: 'youtube' },
-    { name: 'X (Twitter)', url: 'https://x.com', icon: 'twitter' },
-  ],
+  // Add only real profile URLs here. Empty by default to avoid misleading links.
+  socials: [],
 
   // Add, remove, or reorder skills freely
   skills: [
@@ -85,13 +81,13 @@ const SITE_CONFIG = {
   projects: [
     {
       id: 'modern-portfolio',
-      title: 'Modern Portfolio Website',
-      shortDescription: 'A personal portfolio with smooth animations and modern design.',
+      title: 'Portfolio UI Concept',
+      shortDescription: 'A concept portfolio exploring responsive layouts and visual design.',
       fullDescription:
         'A dark-mode personal portfolio built with responsive grids, custom SVG atmospheric waves, interactive project modals, and accessible keyboard navigation.',
       technologies: ['React', 'Tailwind CSS', 'Vite', 'Lucide Icons'],
-      liveUrl: 'https://example.com',
-      repoUrl: 'https://github.com',
+      liveUrl: '',
+      repoUrl: '',
       previewTheme: 'portfolio',
       highlights: [
         'Deep obsidian #08050F theme with custom neon violet glow layers',
@@ -101,8 +97,8 @@ const SITE_CONFIG = {
     },
     {
       id: 'ecommerce-app',
-      title: 'E-commerce Application',
-      shortDescription: 'A clean and modern online shop interface.',
+      title: 'Storefront UI Concept',
+      shortDescription: 'A concept storefront focused on product browsing and shopping UX.',
       fullDescription:
         'An end-to-end modern e-commerce storefront featuring dynamic product filtering, slide-over shopping bag state, variant selectors, and streamlined checkout UX.',
       technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Stripe UI'],
@@ -117,8 +113,8 @@ const SITE_CONFIG = {
     },
     {
       id: 'admin-dashboard',
-      title: 'Admin Dashboard',
-      shortDescription: 'A powerful dashboard for data visualization.',
+      title: 'Dashboard UI Concept',
+      shortDescription: 'A dashboard concept exploring data cards, charts, and responsive layouts.',
       fullDescription:
         'An executive analytics and operations dashboard featuring real-time KPI telemetry, interactive SVG revenue & traffic charts, role-based access tables, and exportable reports.',
       technologies: ['React', 'TypeScript', 'Tailwind CSS', 'REST API'],
@@ -134,26 +130,8 @@ const SITE_CONFIG = {
   ],
 
   // Add more certificates to this array anytime — the showcase automatically supports multiple!
-  certificates: [
-    {
-      id: 'cert-web-cyber-01',
-      title: 'Certificate of Completion',
-      subtitle: 'Web Development & Cybersecurity Assessment',
-      issuer: 'Digital Tech & Security Academy',
-      completionDate: 'October 2026',
-      credentialId: 'AYN-2026-8841',
-      description:
-        'Certified for completing my professional assessment and demonstrating my skills in web development and cybersecurity.',
-      skillsValidated: [
-        'Modern Frontend Architecture',
-        'Secure Web Application Design',
-        'Responsive UI/UX Engineering',
-        'Web Security Fundamentals',
-      ],
-      // Optional: set imageUrl to '/images/my-certificate.png' if you upload a scanned certificate
-      imageUrl: '',
-    },
-  ],
+  // Add real certificates here only. The section stays hidden until one is added.
+  certificates: [],
 };
 
 /* ============================================================================
@@ -477,7 +455,7 @@ export default function App() {
     { id: 'about', label: 'About' },
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
-    { id: 'certificate', label: 'Certificate' },
+    ...(SITE_CONFIG.certificates.length ? [{ id: 'certificate', label: 'Certificate' }] : []),
     { id: 'contact', label: 'Contact' },
   ];
 
@@ -561,7 +539,7 @@ export default function App() {
     return `mailto:${SITE_CONFIG.about.email}?subject=${subject}&body=${body}`;
   };
 
-  const currentCertificate = SITE_CONFIG.certificates[activeCertIndex] || SITE_CONFIG.certificates[0];
+  const currentCertificate = SITE_CONFIG.certificates[activeCertIndex] || SITE_CONFIG.certificates[0] || null;
 
   return (
     <div className="min-h-screen bg-[#08050F] text-white relative overflow-x-hidden">
@@ -771,7 +749,7 @@ export default function App() {
             <span className="w-1.5 h-2.5 rounded-full bg-[#C45BFF] animate-bounce" />
           </button>
         </div>
-      </section>
+      </section>}
 
       <SectionWaveDivider />
 
@@ -978,7 +956,7 @@ export default function App() {
       {/* =====================================================================
           6. CERTIFICATE SHOWCASE SECTION
          ===================================================================== */}
-      <section id="certificate" className="relative z-10 py-16 md:py-24">
+      {SITE_CONFIG.certificates.length > 0 && <section id="certificate" className="relative z-10 py-16 md:py-24">
         <div className="max-w-5xl mx-auto px-5 sm:px-8">
           <div className="text-center mb-12 space-y-2">
             <div className="flex items-center justify-center gap-3">
@@ -1389,22 +1367,22 @@ export default function App() {
             </div>
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <a
+              {selectedProject.liveUrl && <a
                 href={selectedProject.liveUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-gradient-to-r from-[#A020F0] to-[#C45BFF] text-white"
               >
                 Live Demo <ExternalLink className="w-4 h-4" />
-              </a>
-              <a
+              </a>}
+              {selectedProject.repoUrl && <a
                 href={selectedProject.repoUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold border border-purple-400/35 text-purple-100 hover:bg-white/5"
               >
                 Source Code <Github className="w-4 h-4" />
-              </a>
+              </a>}
             </div>
           </div>
         </div>
