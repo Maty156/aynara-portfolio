@@ -102,7 +102,7 @@ const SITE_CONFIG = {
       fullDescription:
         'An end-to-end modern e-commerce storefront featuring dynamic product filtering, slide-over shopping bag state, variant selectors, and streamlined checkout UX.',
       technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Stripe UI'],
-      liveUrl: 'https://example.com',
+      liveUrl: '',
       repoUrl: 'https://github.com',
       previewTheme: 'ecommerce',
       highlights: [
@@ -118,7 +118,7 @@ const SITE_CONFIG = {
       fullDescription:
         'An executive analytics and operations dashboard featuring real-time KPI telemetry, interactive SVG revenue & traffic charts, role-based access tables, and exportable reports.',
       technologies: ['React', 'TypeScript', 'Tailwind CSS', 'REST API'],
-      liveUrl: 'https://example.com',
+      liveUrl: '',
       repoUrl: 'https://github.com',
       previewTheme: 'dashboard',
       highlights: [
@@ -1086,7 +1086,7 @@ export default function App() {
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
       <SectionWaveDivider />
 
